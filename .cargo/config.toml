@@ -1,0 +1,10 @@
+[build]
+# Rust's built-in bare-metal target: no red zone, soft-float, kernel code model.
+# Later: aarch64-unknown-none for ARM (QEMU virt, Raspberry Pi).
+target = "x86_64-unknown-none"
+
+[target.x86_64-unknown-none]
+# Link at the fixed higher-half address in linker/x86_64.ld instead of as a relocatable PIE.
+rustflags = ["-C", "relocation-model=static"]
+# `cargo run` builds the kernel ELF, then this script packs it into a Limine ISO and boots QEMU.
+runner = "scripts/run.sh"

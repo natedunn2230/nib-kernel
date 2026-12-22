@@ -1,0 +1,15 @@
+[package]
+name = "nib"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+limine = "0.6"                                              # Limine boot protocol (used only in src/boot/limine.rs)
+spin = "0.9"                                                # spinlock Mutex and Lazy, no OS needed
+font8x8 = { version = "0.3", default-features = false }     # 8x8 bitmap font for the framebuffer console
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
