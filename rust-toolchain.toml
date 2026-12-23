@@ -1,0 +1,5 @@
+# rustup reads this file and installs/uses this toolchain automatically inside the project.
+# Nightly is required: the `limine` crate uses an unstable feature (ptr_metadata).
+[toolchain]
+channel = "nightly"
+targets = ["x86_64-unknown-none", "aarch64-unknown-none"]

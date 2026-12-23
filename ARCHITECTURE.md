@@ -253,6 +253,8 @@ One command, `cargo run`, takes the source to a running VM:
 | `scripts/run.sh` | Builds the Limine ISO and starts QEMU |
 | `.cargo/config.toml` | Default target, static relocation, the runner |
 | `Cargo.toml` | Dependencies: `limine` 0.6, `spin` 0.9, `font8x8` 0.3 |
+| `rust-toolchain.toml` | Pins Rust nightly and the bare-metal targets; rustup installs them automatically |
+| `README.md` | Getting started: install, build, run, troubleshooting |
 | `ARCHITECTURE.md` | This document. Update it with every change. |
 
 ## Limitations and next steps
