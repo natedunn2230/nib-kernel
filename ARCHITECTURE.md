@@ -217,7 +217,7 @@ One command, `cargo run`, takes the source to a running VM:
 
 1. **Compile** for the built-in `x86_64-unknown-none` target, with `-C relocation-model=static` so the kernel links at a fixed address. No custom target JSON and no `build-std`: rustup ships a prebuilt `core` for this target.
 2. **Link.** `build.rs` passes `-T linker/<arch>.ld` to `rust-lld`, which writes the ELF to `target/x86_64-unknown-none/debug/nib`.
-3. **Package.** The runner, `scripts/run.sh`, copies the kernel, `limine.conf` and Limine's boot files (from Homebrew's `limine` package) into `target/iso_root/`.
+3. **Package.** The runner, `scripts/run.sh`, copies the kernel, `limine.conf` and Limine's boot files into `target/iso_root/`. The boot files come from `LIMINE_DIR`, or from Homebrew's `limine` package on macOS.
 4. **Make the ISO.** `xorriso` builds `target/nib.iso` with both a BIOS and a UEFI boot entry, then `limine bios-install` patches in the BIOS boot code.
 5. **Boot.** `qemu-system-x86_64 -M q35 -m 256M -cdrom target/nib.iso -serial stdio`.
 
@@ -227,6 +227,8 @@ One command, `cargo run`, takes the source to a running VM:
 | `NIB_FIRMWARE=uefi cargo run` | Boot under UEFI (QEMU's edk2 firmware) |
 | `NIB_SERIAL=file:log.txt cargo run` | Send serial output to a file |
 | `cargo run -- <qemu args>` | Extra QEMU arguments |
+| `LIMINE_DIR=<dir> cargo run` | Use Limine boot files from `<dir>` (Linux/WSL). Default: Homebrew's `limine` package |
+| `NIB_OVMF=<file> cargo run` | Use this UEFI firmware image. Default: searched in Homebrew and common Linux paths |
 | `cargo build --release` | Optimized kernel |
 
 `x86_64-unknown-none` already has the kernel settings the old custom target had: no red zone, soft-float (no SSE/AVX), `kernel` code model, abort on panic.
